@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Personal Website</title>
+    <style>
+        :root {
+            --bg-image: url('background.jpg');
+            --primary-color: #4A154B;
+            --secondary-color: #2a1f69;
+            --accent-color: #ECB22E;
+            --text-dark: #222222;
+            --text-light: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(135deg, var(--secondary-color), #3b5998), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+        }
+
+        header h1 {
+            color: var(--text-light);
+            font-size: 3rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        nav {
+            background-color: rgba(74, 21, 75, 0.8); 
+            text-align: center;
+            padding: 10px;
+            backdrop-filter: blur(5px); 
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .experience-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            flex: 1;
+            min-width: 300px;
+            max-width: 360px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            color: #0b3c5d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-content {
+            list-style-type: none;
+            text-align: left;
+        }
+
+        .card-content li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .card-content li::before {
+    font-size: 0.9rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+/* SCHOOL */
+.card:nth-child(1) .card-content li::before {
+    content: "🏫";
+}
+
+/* WORK EXPERIENCE */
+.card:nth-child(2) .card-content li::before {
+    content: "💼";
+}
+
+/* UNIVERSITY */
+.card:nth-child(3) .card-content li::before {
+    content: "🎓";
+}
+        
+
+        footer {
+            background-color: rgba(74, 21, 75, 0.9);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body id="top">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index(2).html">Biodata</a>
+        <a href="index(3).html" class="active">Experience</a>
+        <a href="index(4).html">Hobby</a>
+        <a href="index(5).html">Family</a>
+        <a href="index(6).html">Gallery</a>
+    </nav>
+
+    <header>
+        <h1>My Experience</h1>
+    </header>
+
+    <div class="experience-container">
+
+        <div class="card">
+            <div class="card-title">
+                🏫 SCHOOL
+            </div>
+            <img src="c:\Users\Hp\Downloads\Telegram Desktop\exp1.jpg" alt="School Image" class="card-img">
+            <ul class="card-content">
+                <li>Actively participating in leadership roles and organizational activities in various school clubs.</li>
+                <li>Joining the uniformed body of scouts and participating in school-level camping.</li>
+                <li>Completed secondary education and successfully graduated with honors in the SPM examination.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                💼 WORK EXPERIENCE
+            </div>
+            <img src="c:\Users\Hp\Downloads\Telegram Desktop\exp2.jpg" alt="Work Image" class="card-img">
+            <ul class="card-content">
+                <li>Completing industrial training in multimedia, producing digital visual content, managing design mockups, and editing creative assets.</li>
+                <li>Having experience in the catering field, managing large-scale food preparation, event setup, and team coordination.</li>
+                <li>Working in a restaurant, handling customer service, cash operations, and daily inventory management.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                🎓 UNIVERSITY
+            </div>
+            <img src="c:\Users\Hp\Downloads\Telegram Desktop\exp3.jpg" alt="University Image" class="card-img">
+            <ul class="card-content">
+                <li>Officially registering as a higher education student in the Diploma program at UiTM..</li>
+                <li>Experience as the multimedia head in the Inspiration Club at UiTM.</li>
+                <li>Experience in collaborating with full commitment in completing each task.</li>
+            </ul>
+        </div>
+
+    </div>
+
+   
+    <footer>
+        <p>&copy; 2026 Developed by Mohamad Adam Haris | Student ID: 2024936273.</p>
+    </footer>
+
+</body>
+</html>

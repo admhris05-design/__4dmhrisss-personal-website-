@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page | personal Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4A154B;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+       
+        header h1 {
+            animation: glowEffect 2s infinite alternate;
+        }
+
+        @keyframes glowEffect {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #ECB22E; }
+            to { text-shadow: 0 0 20px #ECB22E, 0 0 30px #ECB22E; }
+        }
+
+        nav {
+            background-color: #611f69;
+            text-align: center;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+        }
+        nav a:hover, nav a.active {
+            background-color: #ECB22E;
+            color: #4A154B;
+        }
+        .main-content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #4A154B;
+            border-bottom: 2px solid #ECB22E;
+            padding-bottom: 5px;
+        }
+        #clock-box {
+            background-color: #e3f2fd;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #4A154B;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+        
+        
+        .biodata-link {
+            color: #611f69;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .biodata-link:hover {
+            color: #ECB22E;
+        }
+
+    </style>
+</head>
+<body id="top">
+
+    <header>
+        <h1>Welcome, My Personal Website</h1>
+        <p>MOHAMAD ADAM HARIS ZULKEFLI</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="index(2).html">Biodata</a>
+        <a href="index(3).html">Experience</a>
+        <a href="index(4).html">Hobby</a>
+        <a href="index(5).html">Family</a>
+        <a href="index(6).html">Gallery</a>
+    </nav>
+
+    <div class="main-content">
+        <div id="clock-box">Loading Time...</div>
+        <h2>About my page</h2>
+        <p>Welcome to my personal website! Here, I share a little about my life journey, interests, and world. </p>
+        <p>Feel free to explore the navigation bar above to learn more about my Biodata, discover my academic and professional Experience, and get to know my personal Hobbies and Family.</p>
+        
+        <br>
+        <p>please use the link below to learn more about me:</p>
+        <p><a href="biodata.html" class="biodata-link">Go to Biodata Page &rarr;</a></p>
+    </div>
+
+<h2>Background Music 🎵</h2>
+
+<div style="text-align:center; margin-top:15px;">
+    <audio controls loop>
+        <source src="C:\xampp\htdocs\sdms\warden list\Personal website\sound1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</div>
+   
+
+    <footer>
+        <p>&copy; 2026 Developed by Mohamad Adam Haris | Student ID: 2024936273.</p>
+    </footer>
+
+    <script>
+        function showTime() {
+            document.getElementById('clock-box').innerHTML = "⏰ Current Time: " + new Date().toLocaleTimeString();
+        }
+        setInterval(showTime, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobby | Personal Website</title>
+    <style>
+        :root {
+            --header-purple: #4A154B;
+            --nav-purple: #611f69;
+            --active-yellow: #ECB22E;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --blue-accent: #5c7cfa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        header {
+            background-color: var(--header-purple);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+       
+        nav {
+            background-color: var(--nav-purple);
+            text-align: center;
+            padding: 0;
+            box-shadow: 0 4px 6px rgba(2, 76, 234, 0.1);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a.active {
+            background-color: var(--active-yellow);
+            color: #333;
+        }
+
+       
+        .hobbies-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto 50px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+       
+        .hobby-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            min-width: 300px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+       
+        .media-box {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background-color: #000;
+        }
+
+        .media-box video, .media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+       
+        .video-overlay-btn {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background 0.2s;
+            z-index: 5;
+        }
+
+        .video-overlay-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+       
+        .hobby-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .hobby-details h2 {
+            font-size: 1.5rem;
+            color: var(--blue-accent);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hobby-details p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555555;
+            text-align: justify;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header>
+        <h1>My Hobbies</h1>
+        <p>Personal Passions & Interests</p>
+    </header>
+
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="index(2).html">Biodata</a>
+            <a href="index(3).html">Experience</a>
+            <a href="index(4).html" class="active">Hobby</a>
+            <a href="index(5).html">Family</a>
+            <a href="index(6).html">Gallery</a>
+        </div>
+    </nav>
+
+    <div class="hobbies-container">
+
+       
+        <div class="hobby-card">
+            <div class="media-box">
+                
+                <video id="hobbyVideo" poster="c:\Users\Hp\Downloads\Telegram Desktop\hob1.jpg" preload="none">
+                    <source src="C:\xampp\htdocs\sdms\warden list\Personal website\vidshiking.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+               
+                <button class="video-overlay-btn" id="videoControlBtn" onclick="playHobbyVideo()">Click to watch video</button>
+            </div>
+            <div class="hobby-details">
+                <h2>⛰Hiking</h2>
+                <p>Hiking is one of my favorite outdoor activities because it allows me to challenge my physical limits and escape the busy student life. Reaching the peak after a tough climb gives me a great sense of achievement, and I love capturing the beautiful, misty views at the top with my friends.</p>
+            </div>
+        </div>
+
+       
+        <div class="hobby-card">
+            <div class="media-box">
+               <img src="c:\Users\Hp\Downloads\Telegram Desktop\hob2.jpg" alt="watching movie" usemap="#moviemap">
+
+<map name="moviemap">
+
+<area shape="rect" coords="0,0,1000,1000"
+
+href="https://www.youtube.com/watch?v=k10ETZ41q5o"
+
+target="_blank"
+
+alt="Watch Movie Trailer">
+
+</map>
+            </div>
+            <div class="hobby-details">
+                <h2>🍿Watching movie</h2>
+                <p> Watching movies and series on Netflix is my favorite way to relax and recharge after a long and tiring day of attending classes and completing assignments. Among all genres, I am particularly drawn to horror and supernatural films because I truly enjoy the thrill, suspense, and adrenaline rush that come from terrifying ghost stories. It is definitely the perfect way for me to calm my mind and relax in my free time.</p>
+            </div>
+        </div>
+
+        
+        <div class="hobby-card">
+            <div class="media-box">
+                <img src="c:\Users\Hp\Downloads\Telegram Desktop\hob3.jpg" alt="Travel">
+            </div>
+            <div class="hobby-details">
+                <h2>📍Travel</h2>
+                <p>Travelling and exploring new places is a huge passion of mine because it broadens my perspective and allows me to experience different environments. Whether it is a quick road trip or visiting scenic spots, I always look forward to taking great photos, discovering local foods, and making unforgettable memories.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Developed by Mohamad Adam Haris | Student ID: 2024936273.</p>
+    </footer>
+
+    
+    <script>
+        function playHobbyVideo() {
+            var videoPlayer = document.getElementById("hobbyVideo");
+            var controlBtn = document.getElementById("videoControlBtn");
+
+            if (videoPlayer.paused) {
+                videoPlayer.play();
+                videoPlayer.controls = true; 
+                controlBtn.innerHTML = "Pause Video";
+                controlBtn.style.backgroundColor = "#ef4444"; 
+            } else {
+                videoPlayer.pause();
+                controlBtn.innerHTML = "Click to watch video";
+                controlBtn.style.backgroundColor = "#3b82f6"; 
+            }
+        }
+    </script>
+
+</body>
+</html>

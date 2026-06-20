@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family | Personal Website</title>
+    <style>
+        :root {
+            --header-purple: #4A154B;
+            --nav-purple: #611f69;
+            --active-yellow: #e5a900;
+            --text-dark: #222222;
+            --text-muted: #444444; 
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--header-purple);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: var(--nav-purple);
+            text-align: center;
+            padding: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a.active {
+            background-color: var(--active-yellow);
+            color: #333;
+        }
+
+        .main-content {
+            max-width: 1150px; 
+            margin: 60px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--nav-purple);
+            margin-bottom: 60px;
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+       
+        .parents-section {
+            display: flex;
+            flex-direction: column;
+            gap: 90px;
+            margin-bottom: 110px;
+        }
+
+        .parent-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .parent-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .parent-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .parent-img-wrapper {
+            width: 100%;
+            height: 420px;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .parent-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .parent-visual::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--header-purple);
+            border-radius: 30px;
+            top: 20px;
+            left: -20px;
+            z-index: 1;
+            opacity: 0.1;
+            transition: all 0.4s ease;
+        }
+
+        .parent-row.reverse .parent-visual::before {
+            left: 20px;
+            background: var(--active-yellow);
+        }
+
+        .parent-row:hover .parent-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .parent-row:hover .parent-visual::before {
+            transform: translate(10px, -10px);
+            opacity: 0.2;
+        }
+
+        .parent-details {
+            flex: 1.3;
+        }
+
+        .parent-details h3 {
+            font-size: 2rem; 
+            color: var(--nav-purple);
+            margin-bottom: 20px;
+            line-height: 1.4;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .parent-details p {
+            font-size: 1.15rem;
+            line-height: 1.8; 
+            color: var(--text-muted);
+            text-align: justify;
+            text-justify: inter-word; 
+        }
+
+       
+        .siblings-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .sibling-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 90px;
+            gap: 60px;
+        }
+
+        .sibling-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .sibling-graphic {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sibling-circle {
+            width: 300px; 
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border: 6px solid #ffffff;
+            outline: 2px solid #ddd;
+            transition: all 0.4s ease;
+        }
+
+        .sibling-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .sibling-badge {
+            position: absolute;
+            top: 15px;
+            left: 8%;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            color: white;
+            font-weight: 800;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            z-index: 3;
+        }
+
+        .sibling-item:nth-child(even) .sibling-badge {
+            left: auto;
+            right: 8%;
+        }
+
+        .b-1 { background: #e55353; }
+        .b-2 { background: #2d6da3; }
+        .b-3 { background: #e5a900; }
+        .b-4 { background: #2ca02c; }
+        .b-5 { background: #9467bd; }
+        .b-6 { background: #e377c2; }
+
+        .sibling-text {
+            flex: 1.6;
+        }
+
+        .sibling-text h3 {
+            font-size: 1.55rem; 
+            color: #111;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-left: 5px solid var(--nav-purple);
+            padding-left: 18px;
+            line-height: 1.4;
+        }
+
+        .sibling-item:nth-child(even) .sibling-text h3 {
+            border-left: none;
+            border-right: 5px solid var(--active-yellow);
+            padding-left: 0;
+            padding-right: 18px;
+            text-align: right;
+        }
+
+        .sibling-text p {
+            font-size: 1.15rem; 
+            line-height: 1.8;
+            color: var(--text-muted);
+            text-align: justify;
+            text-justify: inter-word;
+            }
+
+        .sibling-item:hover .sibling-circle {
+            transform: translateY(-5px);
+            outline-color: var(--nav-purple);
+            box-shadow: 0 20px 40px rgba(98, 27, 112, 0.15);
+        }
+        .sibling-item:hover .sibling-circle img {
+            transform: scale(1.08);
+        }
+
+        .img-abah, .img-ibu { object-position: center; }
+        .img-azam { object-position: center 15%; }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 1rem;
+        }
+
+        
+        @media screen and (max-width: 768px) {
+            .parent-row, .parent-row.reverse, .sibling-item, .sibling-item:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+            .parent-img-wrapper {
+                height: 320px;
+            }
+            .sibling-circle {
+                width: 250px;
+                height: 250px;
+            }
+            .sibling-text h3, .sibling-item:nth-child(even) .sibling-text h3 {
+                border: none;
+                padding: 0;
+                text-align: center;
+            }
+            .sibling-badge {
+                left: 50% !important;
+                transform: translateX(-50%) translateY(-25px);
+                top: 0;
+            }
+            .parent-details p, .sibling-text p {
+                text-align: center; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Family</h1>
+        <p>The Love of a Family is Life's Greatest Blessing</p>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="index(2).html">Biodata</a>
+            <a href="index(3).html">Experience</a>
+            <a href="index(4).html">Hobby</a>
+            <a href="index(5).html" class="active">Family</a>
+            <a href="index(6).html">Gallery</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+
+       
+        <h2 class="section-title">My Parents</h2>
+        <div class="parents-section">
+            
+            
+            <div class="parent-row">
+                <div class="parent-visual">
+                    <div class="parent-img-wrapper">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam1.jpg" alt="Abah" class="img-abah">
+                    </div>
+                </div>
+                <div class="parent-details">
+                    <h3>Zulkefli Bin Mat Yusuf <br><span style="font-size: 1.2rem; font-weight: normal; color: #666;">(Father, 56 years old)</span></h3>
+                    <p>A father who is the main pillar of the family, always working hard to ensure a secure future for his children. Although he is a strict person, he is actually a very loving father and always a source of inspiration to continue succeeding in life.</p>
+                </div>
+            </div>
+            
+            
+            <div class="parent-row reverse">
+                <div class="parent-visual">
+                    <div class="parent-img-wrapper">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam2.jpg" alt="Ibu" class="img-ibu">
+                    </div>
+                </div>
+                <div class="parent-details">
+                    <h3>Azlina Binti Muslimin <br><span style="font-size: 1.2rem; font-weight: normal; color: #666;">(Mother, 48 years old)</span></h3>
+                    <p>A mother who is always a loyal listener when facing difficulties. The sacrifices and unconditional love poured out throughout raising the children will never be repaid.</p>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <h2 class="section-title">My Siblings</h2>
+        <div class="siblings-timeline">
+            
+            
+            <div class="sibling-item">
+                <div class="sibling-graphic">
+                    <div class="sibling-badge b-1">1</div>
+                    <div class="sibling-circle">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam3.jpg" alt="Abang Azam" class="img-azam">
+                    </div>
+                </div>
+                <div class="sibling-text">
+                    <h3>Mohamad Amirul Azam Bin Zulkefli <span style="font-size: 1.1rem; font-weight: normal; color:#666;">(29 years old)</span></h3>
+                    <p>The eldest brother in the family. Someone who is strict in guiding the younger siblings, yet very caring and always ready to offer help and moral support at any time.</p>
+                </div>
+            </div>
+
+           
+            <div class="sibling-item">
+                <div class="sibling-graphic">
+                    <div class="sibling-badge b-2">2</div>
+                    <div class="sibling-circle">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam4.jpg" alt="Kakngah">
+                    </div>
+                </div>
+                <div class="sibling-text">
+                    <h3>Nurul Athirah Binti Zulkefli <span style="font-size: 1.1rem; font-weight: normal; color:#666;">(26 years old)</span></h3>
+                    <p>The eldest sister who is very generous and always prioritizes the happiness of her siblings. A highly dedicated person, full of commitment, and always a protector to everyone.</p>
+                </div>
+            </div>
+
+           
+            <div class="sibling-item">
+                <div class="sibling-graphic">
+                    <div class="sibling-badge b-3">3</div>
+                    <div class="sibling-circle">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam5.jpg" alt="Kakcik">
+                    </div>
+                </div>
+                <div class="sibling-text">
+                    <h3>Mohamad Danial Fikri Bin Zulkefli <span style="font-size: 1.1rem; font-weight: normal; color:#666;">(23 years old)</span></h3>
+                    <p>The second brother who has an independent personality and does not easily give up in pursuing his dreams. Someone who is very sincere in helping the family without expecting any reward.</p>
+                </div>
+            </div>
+
+            
+            <div class="sibling-item">
+                <div class="sibling-graphic">
+                    <div class="sibling-badge b-4">4</div>
+                    <div class="sibling-circle">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam6.jpg" alt="Sibling 4">
+                    </div>
+                </div>
+                <div class="sibling-text">
+                    <h3>Mohamad Adam Haris Bin Zulkefli <span style="font-size: 1.1rem; font-weight: normal; color:#666;">(21 years old)</span></h3>
+                    <p>The fourth child in the family who is currently focused on continuing their studies. Someone with high aspirations, interested in technology and creative fields, and always striving to bring a positive impact to the family.</p>
+                </div>
+            </div>
+
+           
+            <div class="sibling-item">
+                <div class="sibling-graphic">
+                    <div class="sibling-badge b-5">5</div>
+                    <div class="sibling-circle">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam7.jpg" alt="Sibling 5">
+                    </div>
+                </div>
+                <div class="sibling-text">
+                    <h3>Seri Suri Dalili Batrisa <span style="font-size: 1.1rem; font-weight: normal; color:#666;">(12 years old)</span></h3>
+                    <p>The fifth younger sister who is entering her teenage years.
+                        Someone who is cheerful, has a pleasant personality, and always entertains the home atmosphere with laughter.</p>
+                </div>
+            </div>
+
+            
+            <div class="sibling-item">
+                <div class="sibling-graphic">
+                    <div class="sibling-badge b-6">6</div>
+                    <div class="sibling-circle">
+                        <img src="c:\Users\Hp\Downloads\Telegram Desktop\fam8.jpg" alt="Sibling 6">
+                    </div>
+                </div>
+                <div class="sibling-text">
+                    <h3>Khyra Alia Balqis <span style="font-size: 1.1rem; font-weight: normal; color:#666;">(7 years old)</span></h3>
+                    <p>The youngest child in the family, very spoiled and smart. Having a high spirit of curiosity, being active, and always being the heartwarming and beloved one of the entire family.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Developed by Mohamad Adam Haris | Student ID: 2024936273.</p>
+    </footer>
+
+</body>
+</html>

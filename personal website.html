@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | personal Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4A154B;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        nav {
+            background-color: #611f69;
+            text-align: center;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+        }
+        nav a:hover, nav a.active {
+            background-color: #ECB22E;
+            color: #4A154B;
+        }
+        .main-content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #4A154B;
+            border-bottom: 2px solid #ECB22E;
+            padding-bottom: 5px;
+        }
+        #clock-box {
+            background-color: #e3f2fd;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #4A154B;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My personal Website</h1>
+        <p>MOHAMAD ADAM HARIS ZULKEFLI</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="biodata.html">Biodata</a>
+        <a href="Experience.html">Experience</a>
+        <a href="hobby.html">Hobby</a>
+        <a href="Family.html">Family</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <div class="main-content">
+        <div id="clock-box">Loading Time...</div>
+        <h2>ABOUT ME</h2>
+        <p>Welcome to my personal website, My name is Adam Haris, a student with a strong interest in multimedia and technology.I have a passion for video editing, photography, and web development.I am a committed individual who learns quickly and continuously seeks to improve my skills.</p>
+        <p>Please use the links in the navigation bar above to browse through the different sections of my project.</p>
+        
+        <br>
+        <p><a href="#footer-note">Go to Bottom Page Notes (Anchor Link)</a></p>
+    </div>
+
+    <footer id="footer-note">
+        <p>&copy; 2026 Developed by Mohamad Adam Haris | Student ID: 2024936273.</p>
+    </footer>
+
+    <script>
+        function showTime() {
+            document.getElementById('clock-box').innerHTML = "⏰ Current Time: " + new Date().toLocaleTimeString();
+        }
+        setInterval(showTime, 1000);
+    </script>
+</body>
+</html>
